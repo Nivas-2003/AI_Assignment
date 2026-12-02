@@ -1,6 +1,0 @@
-ipykernel
-requests
-rdflib
-networkx
-matplotlib
-pgmpy
