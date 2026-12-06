@@ -2,12 +2,6 @@
 
 An academic AI project from Mahindra University that ranks candidate wine entities from incomplete or noisy sensory observations using ontology-based knowledge representation, fuzzy logic and Bayesian reasoning.
 
-## Authors
-
-- Bhuvanagiri Varun — SE26MAID002
-- Dasari Gyan Vivek — SE26MAID004
-- Lakshmi Nivas Ilapakurthy — SE26MAID026
-
 ## Methodology
 
 1. Parse RDF/OWL wine knowledge and extract sensory attributes.
