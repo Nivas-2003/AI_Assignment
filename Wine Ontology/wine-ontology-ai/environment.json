@@ -1,0 +1,8 @@
+{
+  "rdflib": "7.5.0",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "networkx": "3.6.1",
+  "matplotlib": "3.10.8",
+  "python": "3.13.5"
+}

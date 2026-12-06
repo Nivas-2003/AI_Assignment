@@ -1,0 +1,325 @@
+\documentclass[conference,letterpaper,10pt]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx,graphicx,url,cite,tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ontology-Driven Wine Identification Using Knowledge Graphs, Fuzzy Logic and Bayesian Reasoning},pdfauthor={Bhuvanagiri Varun; Dasari Gyan Vivek; Lakshmi Nivas Ilapakurthy},pdfsubject={Ontology-based entity retrieval under incomplete observations},pdfkeywords={Bayesian networks, fuzzy logic, knowledge graphs, semantic reasoning, wine ontology},pdflang={en-US}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{\fontsize{22}{25}\selectfont Ontology-Driven Wine Identification Using\\Knowledge Graphs, Fuzzy Logic and Bayesian Reasoning}
+\author{\IEEEauthorblockN{Bhuvanagiri Varun}\IEEEauthorblockA{Mahindra University\\Hyderabad, India\\\scriptsize se26maid002@mahindrauniversity.edu.in}\and
+\IEEEauthorblockN{Dasari Gyan Vivek}\IEEEauthorblockA{Mahindra University\\Hyderabad, India\\\scriptsize se26maid004@mahindrauniversity.edu.in}\and
+\IEEEauthorblockN{Lakshmi Nivas Ilapakurthy}\IEEEauthorblockA{Mahindra University\\Hyderabad, India\\\scriptsize se26maid026@mahindrauniversity.edu.in}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Identifying catalog entities from incomplete or imprecise observations is a challenge in knowledge-based artificial intelligence. This study presents an ontology-driven wine identification framework that combines semantic attribute extraction, knowledge graphs, fuzzy compatibility and Bayesian reasoning. The World Wide Web Consortium Wine Ontology is the intended knowledge source. A Python prototype recovers selected inherited attributes, ranks candidates using observed color, sweetness, body and flavor, and returns attribute-level explanations. Four retrieval methods are compared on a synthetic ontology of 16 wine entities and 640 controlled queries with missing or altered descriptors. With clean observations, the expected top-one hit rate increases from 17.93\% for one descriptor to 100\% for four descriptors. With three observations and one alteration, Bayesian and hybrid ranking attain a top-three hit rate of 71.15\%, compared with 64.43\% for exact matching. However, with four observations and one alteration, exact matching attains 94.69\%, exceeding the hybrid result of 66.25\%. A sensitivity analysis further shows that the hybrid weighting does not consistently improve retrieval. These findings support transparent comparison of reasoning methods but do not establish real-world sensory identification accuracy. Validation on the official ontology and independent observations remains necessary.
+\end{abstract}
+\begin{IEEEkeywords}
+Bayesian networks, fuzzy logic, knowledge graphs, semantic reasoning, wine ontology.
+\end{IEEEkeywords}
+\section{Introduction}
+\subsection{Background and Context}
+An ontology formally describes the concepts and relations in a domain \cite{gruber}. The Web Ontology Language (OWL) supports classes, individuals, properties and restrictions \cite{owl}. A knowledge graph connects individual instances and attributes through semantic relationships \cite{hogan}. The World Wide Web Consortium (W3C) OWL Guide includes a wine ontology describing wines, grapes, makers, regions and sensory descriptors \cite{wine}. Wine characteristics provide a useful educational example because color is nominal while sweetness, body and flavor have ordered linguistic grades.
+\subsection{Problem Statement}
+An unknown entity may be described using only a subset of its characteristics. For example, a wine may be reported as red and dry, with a medium body, while its flavor remains unknown. Many entities can satisfy these observations. A system that insists on a complete match cannot distinguish between missing information and a genuine mismatch. Similarly, a categorical description may differ from the stored grade by one level even though it is reasonably compatible.
+
+The problem addressed here is to retrieve and rank candidate wine identities from a finite ontology-derived catalog using incomplete or uncertain sensory evidence. The system should preserve semantic information, support approximate comparisons and make the assumptions underlying probabilistic ranking visible. It is not intended to infer a unique identity when the evidence is insufficient.
+\subsection{Motivation}
+Fuzzy membership quantifies approximate compatibility \cite{zadeh}, while Bayesian reasoning updates candidate plausibility \cite{pearl}. Recommendation here means a shortlist of possible identities, not prediction of taste or food pairing.
+\subsection{Research Objectives}
+The objectives are:
+\begin{enumerate}
+\item To represent wine entities and recover attributes using OWL and the Resource Description Framework (RDF).
+\item To visualize semantic relationships using a knowledge graph.
+\item To implement fuzzy and Bayesian scoring for incomplete observations.
+\item To combine scores and return ranked candidates with explanations.
+\item To compare methods under missing and altered evidence.
+\end{enumerate}
+\subsection{Research Questions}
+The work is guided by the following research questions:
+\begin{itemize}
+\item \textbf{RQ1:} Can ontology assertions and inherited restrictions supply a usable sensory catalog?
+\item \textbf{RQ2:} How does the amount of observed information affect the retrieval of the intended entity?
+\item \textbf{RQ3:} Do fuzzy and Bayesian approaches improve retrieval when an attribute is imprecise or altered?
+\item \textbf{RQ4:} Can the system expose the attribute-level evidence responsible for a candidate score?
+\end{itemize}
+\subsection{Research Contributions}
+The contribution is a reproducible comparison of four scoring methods using semantically extracted attributes, not a new inference algorithm.
+\subsection{Scope and Assumptions}
+The candidate set is finite and limited to entities with one supported value for each of the four sensory attributes. The initial version uses a uniform prior and assumes conditional independence between observations given a candidate. Similarity weights and noise parameters are design choices, not estimates from a sensory survey. Synthetic test results are treated as a demonstration and are distinguished from performance on the W3C ontology.
+
+\section{Related Work}
+\subsection{Ontologies and Semantic Knowledge Representation}
+Ontologies specify shared conceptualizations \cite{gruber}. OWL classes describe sets of individuals and restrictions express conditions on their members \cite{owl}. Semantic structure can help obtain attributes not directly written on individual instances. Under OWL's open-world interpretation, an absent assertion does not establish that the assertion is false.
+\subsection{Wine Ontology and Knowledge Graphs}
+The Wine Ontology illustrates class hierarchies, property restrictions and individuals \cite{wine}. It is an ontology modeling example, not an independently measured tasting dataset. RDF represents relationships through subject--predicate--object triples \cite{rdf}; knowledge graphs connect these entities \cite{hogan}, and the SPARQL Protocol and RDF Query Language (SPARQL) provides a standardized query language \cite{sparql}. The prototype uses RDFLib traversal and a small NetworkX visualization rather than a separate graph database.
+\subsection{Fuzzy Logic and Linguistic Attributes}
+Fuzzy-set theory generalizes crisp membership to graded values \cite{zadeh}. Neighboring linguistic grades such as light and medium can retain partial compatibility. Membership expresses a degree of match, not the probability of an event; this distinction is retained in the prototype.
+\subsection{Bayesian Networks and Uncertain Evidence}
+A Bayesian network represents variables and conditional dependencies using a directed acyclic graph \cite{pearl}. The naive Bayesian structure assumes observations are independent given a candidate identity. The prototype uses four categorical descriptor nodes with likelihoods calculated from an assumed distance kernel, not learned from external sensory data. Dependencies between descriptors could otherwise lead to overconfident results.
+\subsection{Research Gap and Positioning}
+The OWL Guide already describes a wine selection agent \cite{wine}. Rather than claiming that ontology-based recommendation is new, this study examines the narrower task of ranking catalog identities from incomplete sensory descriptors using four comparable scoring methods. It does not claim a novel inference algorithm or assume that the hybrid method outperforms exact matching.
+
+\section{Proposed Methodology}
+\subsection{Overview of the Proposed Framework}
+The framework extracts and validates ontology attributes, constructs a graph, scores partial queries and evaluates the ranked output on controlled observations.
+\subsection{Ontology and Entity Representation}
+Let $G$ denote the RDF graph and $\mathcal{W}=\{w_1,\ldots,w_N\}$ the finite set of eligible wine individuals. A graph assertion is represented as
+\begin{equation}
+ t=(s,p,o),\qquad t\in G,
+\end{equation}
+where $s$ is a resource, $p$ a predicate and $o$ another resource or literal. Each candidate is described by a sensory vector
+\begin{equation}
+ \mathbf{x}(w)=(x_c,x_s,x_b,x_f),
+\end{equation}
+corresponding to color, sugar, body and flavor. Table I specifies the permitted values for (2); (1) defines the graph triple. Contextual properties are retained when available but do not influence the initial numerical ranking.
+\begin{table}[!t]
+\caption{Sensory attributes and ontology properties}
+\centering\footnotesize
+\begin{tabularx}{\columnwidth}{@{}llY@{}}\toprule
+Attribute & OWL property & Supported values \\\midrule
+Color & \code{hasColor} & Red, Rose, White \\
+Sweetness & \code{hasSugar} & Dry, OffDry, Sweet \\
+Body & \code{hasBody} & Light, Medium, Full \\
+Flavor & \code{hasFlavor} & Delicate, Moderate, Strong \\
+Region & \code{locatedIn} & Named regions (context) \\
+Grape & \code{madeFromGrape} & Grape entities (context) \\
+Maker & \code{hasMaker} & Winery entities (context) \\\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Semantic Extraction and Preprocessing}
+The extractor begins with the individuals typed as \code{Wine} or a class whose traversed expressions include \code{Wine}. For each individual it follows named superclass links, equivalent-class relations and the members of intersection expressions. Class restrictions of the form \code{owl:hasValue} can provide a specific property value. The system combines directly asserted values with the values recovered from these restrictions. A universal restriction (\code{owl:allValuesFrom}) alone is not interpreted as an assertion of a particular value.
+
+If the union of the asserted and recovered values contains exactly one supported value, the field is accepted. Otherwise, it is marked as unavailable or ambiguous. The prototype does not resolve conflicts by choosing an arbitrary value. Incomplete catalog entries are retained in the raw extraction file, but excluded from the initial comparison set. The extraction is a restricted rule-based procedure, not a complete OWL description logic (DL) reasoner. It does not handle all forms of equivalence between individuals or every possible class expression.
+\subsection{Knowledge Graph Representation}
+The knowledge graph captures semantic relationships between wine individuals, classes and descriptors. Fig.~\ref{fig:kg} shows an illustrative subgraph. A graph edge denotes an asserted or recovered attribute relationship, not a probabilistic dependency. The original RDF graph is retained separately from the tabular catalog. This makes it possible to inspect the represented facts while using a compact representation for score computation.
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[>=Latex, every node/.style={font=\scriptsize}, box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,fill=gray!8}]
+\node[box,fill=blue!7] (wine) at (0,0) {DemoWine02};
+\node[box] (cl) at (0,1.35) {RedWine};
+\node[box] (c) at (-1.95,-1.3) {Red};
+\node[box] (s) at (-.65,-1.3) {Dry};
+\node[box] (b) at (.65,-1.3) {Medium};
+\node[box] (f) at (2.05,-1.3) {Moderate};
+\draw[->] (wine)--node[right]{type}(cl);
+\draw[->] (wine)--node[above left,pos=.55]{\tiny hasColor}(c);
+\draw[->] (wine)--node[left,pos=.67]{\tiny hasSugar}(s);
+\draw[->] (wine)--node[right,pos=.67]{\tiny hasBody}(b);
+\draw[->] (wine)--node[above right,pos=.55]{\tiny hasFlavor}(f);
+\end{tikzpicture}
+\caption{Illustrative attribute subgraph for a synthetic wine individual. The color is recovered from a class restriction.}
+\label{fig:kg}
+\end{figure}
+\subsection{Observation and Exact-Match Baseline}
+A query $q$ contains a set $A$ of observed attributes, where $A\subseteq\{c,s,b,f\}$ and $|A|>0$. Missing descriptors are omitted from $A$. The exact-match baseline measures the fraction of available observations that agree with the stored values:
+\begin{equation}
+ E(w\mid q)=\frac{1}{|A|}\sum_{i\in A}\mathbb{1}[q_i=x_i(w)].
+\end{equation}
+The baseline in (3) is deliberately simple and applies the same query subset as the other methods. It gives partial credit for the number of exact agreements rather than rejecting any candidate that differs on a single field.
+\subsection{Fuzzy Compatibility Model}
+For each ordinal attribute, the three supported grades are encoded as 0, 1 and 2. Let $d_i(q_i,x_i)$ denote the absolute difference in their ordinal indices. Color is nominal and its distance is 0 for equality or 1 otherwise. The membership function is
+\begin{equation}
+ \mu_i(q_i,x_i)=\begin{cases}
+ 1-d_i, & i=c,\\
+ \max(0,1-d_i/2), & i\ne c.
+ \end{cases}
+\end{equation}
+For an observed medium body, light and full receive partial membership of 0.5, while medium receives 1. A two-grade discrepancy receives 0. The weighted fuzzy score is
+\begin{equation}
+ F(w\mid q)=\frac{\sum_{i\in A}\alpha_i\mu_i(q_i,x_i(w))}{\sum_{i\in A}\alpha_i},
+\end{equation}
+where $(\alpha_c,\alpha_s,\alpha_b,\alpha_f)=(3,2,1,1)$. Color and sweetness receive greater weight in this prototype as an illustrative design choice. These weights do not establish empirical sensory importance. The score remains between zero and one, regardless of the number of available observations. Equations (4) and (5) define the membership and aggregate compatibility, respectively.
+\subsection{Bayesian Reasoning Model}
+The probabilistic component has the naive Bayesian structure shown in Fig.~\ref{fig:bn}. Let $W$ be a categorical random variable over the candidate catalog and $Q_i$ an observed descriptor. The joint distribution is factored as
+\begin{equation}
+ P(W,Q_c,Q_s,Q_b,Q_f)=P(W)\prod_i P(Q_i\mid W).
+\end{equation}
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[>=Latex, every node/.style={font=\scriptsize}, box/.style={draw,rounded corners=2pt,align=center,minimum width=1.2cm,minimum height=.65cm,fill=gray!8}]
+\node[box,fill=blue!8] (w) at (0,0) {Wine identity\\$W$};
+\node[box] (c) at (-2.15,-1.5) {Color\\$Q_c$};
+\node[box] (s) at (-.72,-1.5) {Sweetness\\$Q_s$};
+\node[box] (b) at (.72,-1.5) {Body\\$Q_b$};
+\node[box] (f) at (2.15,-1.5) {Flavor\\$Q_f$};
+\foreach \n in {c,s,b,f}{\draw[->] (w)--(\n);}
+\end{tikzpicture}
+\caption{Naive Bayesian observation model. Descriptor nodes are assumed conditionally independent given the wine identity.}
+\label{fig:bn}
+\end{figure}
+Using the factorization in (6), for each field $i$, let $D_i$ be its domain and $\tau_i>0$ a noise scale. The categorical likelihood is defined by
+\begin{equation}
+ L_i(q_i\mid w)=\frac{\exp[-d_i(q_i,x_i(w))/\tau_i]}{\sum_{v\in D_i}\exp[-d_i(v,x_i(w))/\tau_i]}.
+\end{equation}
+The scale vector is $(0.25,0.55,0.75,0.75)$ for color, sweetness, body and flavor respectively. Smaller scales penalize mismatches more strongly. Each conditional distribution in (7) is normalized across the three possible observations. A uniform prior $P(W=w)=1/N$ is assigned to the catalog individuals. Bayes' rule gives
+\begin{equation}
+ B(w\mid q)=\frac{P(W=w)\prod_{i\in A}L_i(q_i\mid w)}{\sum_{u\in\mathcal{W}}P(W=u)\prod_{i\in A}L_i(q_i\mid u)}.
+\end{equation}
+In (8), unobserved nodes are marginalized out because their conditional probabilities sum to one. The resulting probabilities are relative to the catalog and the assumed observation process. They are not externally calibrated measures of identification confidence.
+\subsection{Hybrid Ranking and Explainability}
+Fuzzy membership and posterior probability have different interpretations. To combine their rankings, the posterior is rescaled relative to its largest value and combined with the fuzzy score:
+\begin{equation}
+ H(w\mid q)=\lambda F(w\mid q)+(1-\lambda)\frac{B(w\mid q)}{\max_{u\in\mathcal{W}}B(u\mid q)}.
+\end{equation}
+The prototype sets $\lambda=0.5$. The heuristic in (9) places both components on comparable numerical ranges. The hybrid value is a ranking score, not a probability distribution. Candidates are sorted by decreasing $H$ and the top $k$ are returned with their known attributes and individual method scores. An explanation table displays the observed and stored descriptor values, fuzzy membership and likelihood for the first candidate. Tied candidates cannot be distinguished on the supplied evidence; the display uses a stable catalog order, while evaluation awards fractional credit for ties.
+\subsection{Proposed Algorithm}
+\textit{Input:} RDF ontology $G$, observed descriptors $q$, shortlist size $k$.\\
+\textit{Output:} ranked candidates $R$ and explanation $X$.
+\begin{enumerate}
+\item Parse the ontology and identify the wine class namespace.
+\item Traverse class relationships for each wine individual.
+\item Merge explicit values and supported inherited restrictions.
+\item Form $\mathcal W$ from entries with valid sensory descriptors.
+\item Validate the query and discard unknown observations.
+\item For every candidate, compute exact, fuzzy and Bayesian scores.
+\item Normalize the posterior, calculate the hybrid score and rank candidates.
+\item Return the first $k$ candidates and their evidence-level explanation.
+\item Repeat with controlled queries to evaluate the four methods.
+\end{enumerate}
+\subsection{Overall System Architecture}
+Fig.~\ref{fig:architecture} summarizes the data flow. The semantic layer extracts catalog facts once; the scoring layer can then answer repeated queries without traversing the complete graph each time. The user interface accepts valid categorical values or an unknown option. Evaluation is performed using the same scoring functions as the interactive interface, ensuring consistent comparison.
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[>=Latex, every node/.style={font=\footnotesize}, block/.style={draw=black!65,rounded corners=2pt,align=center,text width=2.65cm,minimum height=1.08cm,inner sep=3pt}]
+\node[block,fill=blue!8] (a) at (0,0) {\textbf{Wine Ontology}\\RDF/OWL knowledge source};
+\node[block,fill=violet!7] (b) at (4,0) {\textbf{Semantic Extraction}\\classes, restrictions, values};
+\node[block,fill=green!9] (c) at (8,0) {\textbf{Catalog and Graph}\\validation and context};
+\node[block,fill=orange!10] (d) at (12,0) {\textbf{Query Interface}\\partial sensory observations};
+\node[block,fill=yellow!12] (e) at (12,-1.85) {\textbf{Scoring Methods}\\exact, fuzzy, Bayesian};
+\node[block,fill=red!7] (f) at (8,-1.85) {\textbf{Hybrid Ranking}\\combine and sort scores};
+\node[block,fill=cyan!8] (g) at (4,-1.85) {\textbf{Candidate Shortlist}\\attribute explanations};
+\node[block,fill=green!7] (h) at (0,-1.85) {\textbf{Evaluation}\\retrieval metrics and plots};
+\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);\draw[->] (d)--(e);\draw[->] (e)--(f);\draw[->] (f)--(g);\draw[->] (g)--(h);
+\draw[->,dashed] (c.south) -- ++(0,-.42) -| (e.north west);
+\draw[->,dashed] (h.south) -- ++(0,-.36) -| node[pos=.28,below]{controlled test queries} (d.east);
+\end{tikzpicture}
+\caption{Overall architecture of the ontology-driven identification framework. Solid arrows represent the main workflow; dashed arrows represent catalog access and evaluation feedback.}
+\label{fig:architecture}
+\end{figure*}
+\subsection{Illustrative Identification Scenario}
+Consider a query containing Red, Dry and Medium, with flavor unknown. In the synthetic ontology, DemoWine02 matches all observed descriptors; DemoWine01 and DemoWine05 differ by one body grade. A fourth candidate, DemoWine15, has the same observed descriptor pattern as DemoWine01. Table II shows representative scores obtained from the prototype. Fuzzy compatibility reduces the penalty for the neighboring body grades; Bayesian ranking compares the likelihoods over the entire catalog. The three lower-ranked tied candidates cannot be separated without additional evidence or assumptions.
+\begin{table}[!t]
+\caption{Illustrative shortlist from synthetic catalog}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Candidate & Exact & Fuzzy & Bayes & Hybrid \\\midrule
+DemoWine02 & 1.000 & 1.000 & .472 & 1.000 \\
+DemoWine01 & .667 & .917 & .143 & .609 \\
+DemoWine05 & .667 & .917 & .143 & .609 \\
+DemoWine15 & .667 & .917 & .143 & .609 \\
+DemoWine03 & .667 & .833 & .069 & .489 \\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Implementation}
+\subsection{Development Environment and Tools}
+The Python notebook is designed for Google Colaboratory. RDFLib parses RDF graphs \cite{rdflib}; Pandas and NumPy support preprocessing and scoring; NetworkX visualizes selected relationships; Matplotlib plots retrieval performance. Colab form fields accept interactive inputs without a separate web application.
+\subsection{Data Strategy}
+The primary resource is the W3C Wine Ontology distributed as RDF/XML \cite{winedata}. The notebook first checks for a local ontology file and otherwise attempts to fetch the official resource. A separately labeled synthetic graph allows the remaining stages to run when the official source cannot be accessed. The synthetic catalog contains invented identifiers and attributes, not records copied from the W3C ontology. Each execution prints the source label and graph size so that generated results are not confused across sources.
+\subsection{Implementation Stages}
+The notebook follows the algorithm in Section III: extraction, validation, graph visualization, score computation, interactive queries, evaluation and export.
+\subsection{Handling Incomplete and Ambiguous Data}
+Ambiguous catalog descriptors are retained in the raw table, but their records are excluded from the eligible catalog. Unknown query observations are omitted without imputation; an entirely empty query is rejected. A mismatch in a known field affects the score, whereas an unknown field does not.
+\subsection{Reasoning and Computational Design}
+The posterior is calculated in log space: summed log-likelihoods are shifted by their maximum before exponentiation. With a uniform prior the constant prior term cancels. Precomputed membership and likelihood arrays enable $O(N|A|)$ query scoring and $O(N\log N)$ sorting. These are algorithmic bounds, not measured scalability claims.
+\subsection{User Interface and Output Modules}
+Colab inputs produce a ranked table, score plot and field-level explanation.
+\subsection{Testing Strategy and Deliverables}
+Unit checks verify that all conditional likelihoods sum to one, identical fuzzy values receive full membership, neighboring body values receive 0.5 and a posterior distribution sums to one. Additional functional cases in Table III describe the expected behavior of the prototype. The notebook exports the extracted dataset, filtered catalog, example shortlist, evaluation summary, original RDF graph and source label as a ZIP archive. The official-data execution remains a separate validation task.
+\begin{table}[!t]
+\caption{Functional test cases}
+\centering\footnotesize
+\begin{tabularx}{\columnwidth}{@{}p{.18\columnwidth}YY@{}}\toprule
+Test & Action & Expected behavior \\\midrule
+T1 Inheritance & Read an individual with a class-level color restriction & Recover the fixed color value \\
+T2 Missing & Omit flavor from a query & Score only the observed fields \\
+T3 Adjacent & Compare medium and full body & Fuzzy membership is 0.5 \\
+T4 Posterior & Submit a valid partial query & All posterior values sum to one \\
+T5 Empty & Omit every observation & Request a non-empty query \\
+T6 Source & Force synthetic mode & Label results as synthetic \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Results and Discussion}
+\subsection{Experimental Setup}
+The pilot was reproduced locally with Python 3.13.5, RDFLib 7.5.0, NumPy 2.3.5 and Pandas 2.2.3, with synthetic mode explicitly enabled. The aggregate results matched the earlier run. The graph contained 115 RDF triples and 16 eligible wine individuals. Sixteen color values were recovered from class restrictions, and none of the synthetic records was excluded. This demonstrates the limited extraction path for the constructed example; it does not establish extraction coverage on the official ontology.
+
+For each candidate, one, two, three or four attributes were randomly selected, with five repetitions at each observation count. Two conditions were evaluated: clean observations and observations with one selected attribute deliberately altered. For an ordinal field, the replacement was an adjacent grade; for color, it was a different valid category. The random seed was 42. The experiment generated $16\times4\times5\times2=640$ queries, with 80 queries per observation-count and noise condition. All four methods received the same queries. Because the source catalog also provides the reference identities, this is a closed-catalog retrieval experiment, not a train/test split or a study of unseen wines.
+\subsection{Evaluation Measures}
+Top-$k$ retrieval evaluates whether the intended candidate is contained in the first $k$ positions of the ranking. Since multiple entities may have equal scores, expected hit credit is used to avoid arbitrary tie-breaking. For query $j$, let $a_j$ count candidates strictly above the intended entity and $t_j$ count candidates tied with it, including itself. The expected hit rate for $M$ queries is
+\begin{equation}
+ \mathrm{Hit@}k=\frac{1}{M}\sum_{j=1}^M\max\left(0,\min\left(1,\frac{k-a_j}{t_j}\right)\right).
+\end{equation}
+In (10), Top-1 and Top-3 correspond to $k=1$ and $k=3$. Numerical ties use relative and absolute tolerances of $10^{-9}$ and $10^{-12}$, respectively. These scores are retrieval measures, not the accuracy of a trained predictive model on independent observations.
+\subsection{Preliminary Retrieval Results}
+Table IV shows the clean-condition results. All methods achieve the same expected hit rate in this synthetic test because the intended candidate has maximum compatibility with its unchanged observations and other candidates may share the same observed values. With only one observation, Top-1 is 17.93\%, illustrating the ambiguity of partial evidence. With all four clean observations, Top-1 reaches 100\% for these constructed profiles. Fig.~\ref{fig:results} and Table V present the effect of one altered observation.
+\begin{table}[!t]
+\caption{Clean-query results (all four methods; synthetic)}
+\centering\footnotesize
+\begin{tabular}{@{}rrr@{}}\toprule
+Observed attributes & Hit@1 (\%) & Hit@3 (\%) \\\midrule
+1 & 17.93 & 53.79 \\
+2 & 48.23 & 96.56 \\
+3 & 79.17 & 100.00 \\
+4 & 100.00 & 100.00 \\\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[!t]
+\caption{Hit@3 with one altered observation (synthetic, \%)}
+\centering\footnotesize
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Observed & Exact & Fuzzy & Bayes & Hybrid \\\midrule
+1 & 0.00 & 0.00 & 0.00 & 0.00 \\
+2 & 17.97 & 25.04 & 25.10 & 25.10 \\
+3 & 64.43 & 69.08 & 71.15 & 71.15 \\
+4 & 94.69 & 66.25 & 75.00 & 66.25 \\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=4.05cm,xlabel={Observed attributes},ylabel={Hit@3 (\%)},xmin=.85,xmax=4.15,ymin=0,ymax=105,xtick={1,2,3,4},ytick={0,25,50,75,100},grid=major,grid style={gray!20},tick label style={font=\scriptsize},label style={font=\scriptsize},legend style={font=\tiny,at={(.02,.98)},anchor=north west,draw=none,fill=white},legend columns=2]
+\addplot[black,solid,mark=*] coordinates {(1,0)(2,17.97)(3,64.43)(4,94.69)};\addlegendentry{Exact}
+\addplot[black,dashed,mark=square*] coordinates {(1,0)(2,25.04)(3,69.08)(4,66.25)};\addlegendentry{Fuzzy}
+\addplot[black,densely dotted,mark=triangle*] coordinates {(1,0)(2,25.10)(3,71.15)(4,75)};\addlegendentry{Bayesian}
+\addplot[black,dashdotted,mark=o] coordinates {(1,0)(2,25.10)(3,71.15)(4,66.25)};\addlegendentry{Hybrid}
+\end{axis}
+\end{tikzpicture}
+\caption{Expected Top-3 retrieval with one altered observation, measured on the 16-entity synthetic catalog.}
+\label{fig:results}
+\end{figure}
+\subsection{Baseline Comparison and Interpretation}
+With two or three observations and one alteration, the fuzzy, Bayesian and hybrid methods achieve higher Top-3 retrieval than exact matching. At three observations, the Bayesian and hybrid methods reach 71.15\% compared with 64.43\% for the exact baseline. However, at four observations the exact baseline reaches 94.69\%, exceeding Bayesian retrieval (75.00\%) and hybrid retrieval (66.25\%). A possible explanation is that fixed attribute preferences penalize some altered observations disproportionately; the experiment does not isolate this effect.
+
+Top-1 under four altered-condition observations is 38.44\% for exact, 40.83\% for fuzzy and 46.88\% for Bayesian and hybrid. Thus the method that places the intended entity first most often does not necessarily return it in the top three most often. No overall superiority is inferred from these preliminary comparisons.
+\subsection{Explainability and Sensitivity}
+The interface exposes the observed and stored values, membership and likelihood for the first candidate. To examine sensitivity, the coefficient $\lambda$ in (9) was varied over $\{0,0.25,0.5,0.75,1\}$ on the same 320 altered queries, holding the other settings fixed. Mean Hit@3 values were 42.81\%, 40.94\%, 40.63\%, 40.47\% and 40.09\%, respectively. The Bayesian endpoint ($\lambda=0$) performed best in this sweep; the equal-weight hybrid was not optimal. This is a descriptive analysis of the same synthetic sample, not independent hyperparameter validation. Future studies should vary fuzzy weights and noise scales and investigate alternative priors.
+\subsection{Limitations and Further Validation}
+The small synthetic sample cannot establish performance on the official ontology or real observations. Complete-case filtering may exclude relevant candidates, and equivalent individuals may not be consolidated. The extraction procedure covers only selected OWL constructs. Conditional independence and assumed likelihoods may lead to misleading precision. Contextual properties are not scored. Food pairing is outside the implemented scope and requires additional food entities, pairing rules and validation.
+
+The official RDF run should document extraction coverage and repeat the comparison. Independent sensory observations, if available, should be assessed separately from the catalog profiles used to define candidate identities.
+\section{Conclusion and Future Work}
+\subsection{Conclusion}
+The prototype combines semantic extraction, fuzzy compatibility and Bayesian ranking to shortlist candidates from partial observations. The controlled experiment shows that retrieval depends on evidence completeness and the scoring method. The hybrid approach is competitive in some altered-observation conditions, but is not uniformly superior to exact matching. Validation using the official ontology and independent observations is needed.
+\subsection{Future Work}
+Future studies may use a complete OWL reasoner, provenance for derived attributes, equivalence handling, incomplete candidate records and measured observation likelihoods. Contextual relationships and food-pairing rules could extend the framework.
+\section*{Data and Code Availability}
+The accompanying notebook, synthetic RDF graph, extracted catalog, evaluation tables and sensitivity script are included in the supplementary archive. The pilot is reproducible by enabling synthetic mode and retaining the stated random seed. No private or human-subject data were used. The official ontology is documented in \cite{wine,winedata}. No public code repository has been established.
+\section*{Acknowledgments}
+OpenAI ChatGPT was used to generate and revise the manuscript text (Abstract and Sections I--VI), the prototype Python code, and the LaTeX figures and tables. The numerical results were obtained by executing the prototype; the sensitivity analysis was generated and executed as part of this revision. 
+\begin{thebibliography}{00}
+\bibitem{gruber} T. R. Gruber, ``A translation approach to portable ontology specifications,'' \emph{Knowl. Acquis.}, vol. 5, no. 2, pp. 199--220, 1993, doi: 10.1006/knac.1993.1008.
+\bibitem{owl} P. Hitzler, M. Kr\"otzsch, B. Parsia, P. F. Patel-Schneider, and S. Rudolph, Eds., ``OWL 2 Web Ontology Language Primer (Second Edition),'' W3C Recommendation, Dec. 2012. [Online]. Available: \url{https://www.w3.org/TR/owl2-primer/}
+\bibitem{hogan} A. Hogan \emph{et al.}, ``Knowledge graphs,'' \emph{ACM Comput. Surv.}, vol. 54, no. 4, Art. no. 71, 2021, doi: 10.1145/3447772.
+\bibitem{wine} M. K. Smith, C. Welty, and D. L. McGuinness, Eds., ``OWL Web Ontology Language Guide,'' W3C Recommendation, Feb. 2004. [Online]. Available: \url{https://www.w3.org/TR/owl-guide/}
+\bibitem{zadeh} L. A. Zadeh, ``Fuzzy sets,'' \emph{Inf. Control}, vol. 8, no. 3, pp. 338--353, 1965, doi: 10.1016/S0019-9958(65)90241-X.
+\bibitem{pearl} J. Pearl, \emph{Probabilistic Reasoning in Intelligent Systems: Networks of Plausible Inference}. San Mateo, CA, USA: Morgan Kaufmann, 1988.
+\bibitem{rdf} R. Cyganiak, D. Wood, and M. Lanthaler, Eds., ``RDF 1.1 Concepts and Abstract Syntax,'' W3C Recommendation, Feb. 2014. [Online]. Available: \url{https://www.w3.org/TR/rdf11-concepts/}
+\bibitem{sparql} S. Harris and A. Seaborne, Eds., ``SPARQL 1.1 Query Language,'' W3C Recommendation, Mar. 2013. [Online]. Available: \url{https://www.w3.org/TR/sparql11-query/}
+\bibitem{rdflib} RDFLib developers, ``RDFLib documentation.'' [Online]. Available: \url{https://rdflib.readthedocs.io/}
+\bibitem{winedata} W3C, ``Wine ontology (RDF/XML),'' companion resource to the OWL Guide. [Online]. Available: \url{https://www.w3.org/TR/owl-guide/wine.rdf}
+\end{thebibliography}
+\end{document}

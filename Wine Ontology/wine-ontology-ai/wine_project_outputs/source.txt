@@ -1,0 +1,2 @@
+SYNTHETIC DEMO — not W3C data
+https://www.w3.org/TR/owl-guide/wine.rdf

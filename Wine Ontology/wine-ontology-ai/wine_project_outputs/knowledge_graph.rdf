@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:wine="https://example.org/synthetic-wine#"
+>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#DemoWine02">
+    <rdf:type rdf:resource="https://example.org/synthetic-wine#RedWine"/>
+    <wine:hasSugar rdf:resource="https://example.org/synthetic-wine#Dry"/>
+    <wine:hasBody rdf:resource="https://example.org/synthetic-wine#Medium"/>
+    <wine:hasFlavor rdf:resource="https://example.org/synthetic-wine#Moderate"/>
+    <wine:locatedIn rdf:resource="https://example.org/synthetic-wine#DemoRegion2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#DemoWine03">
+    <rdf:type rdf:resource="https://example.org/synthetic-wine#RedWine"/>
+    <wine:hasSugar rdf:resource="https://example.org/synthetic-wine#OffDry"/>
+    <wine:hasBody rdf:resource="https://example.org/synthetic-wine#Medium"/>
+    <wine:hasFlavor rdf:resource="https://example.org/synthetic-wine#Moderate"/>
+    <wine:locatedIn rdf:resource="https://example.org/synthetic-wine#DemoRegion3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#DemoWine14">
+    <rdf:type rdf:resource="https://example.org/synthetic-wine#RoseWine"/>
+    <wine:hasSugar rdf:resource="https://example.org/synthetic-wine#Dry"/>
+    <wine:hasBody rdf:resource="https://example.org/synthetic-wine#Medium"/>
+    <wine:hasFlavor rdf:resource="https://example.org/synthetic-wine#Strong"/>
+    <wine:locatedIn rdf:resource="https://example.org/synthetic-wine#DemoRegion2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#DemoWine15">
+    <rdf:type rdf:resource="https://example.org/synthetic-wine#RedWine"/>
+    <wine:hasSugar rdf:resource="https://example.org/synthetic-wine#Dry"/>
+    <wine:hasBody rdf:resource="https://example.org/synthetic-wine#Full"/>
+    <wine:hasFlavor rdf:resource="https://example.org/synthetic-wine#Moderate"/>
+    <wine:locatedIn rdf:resource="https://example.org/synthetic-wine#DemoRegion3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#Delicate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#DemoWine09">
+    <rdf:type rdf:resource="https://example.org/synthetic-wine#WhiteWine"/>
+    <wine:hasSugar rdf:resource="https://example.org/synthetic-wine#Dry"/>
+    <wine:hasBody rdf:resource="https://example.org/synthetic-wine#Full"/>
+    <wine:hasFlavor rdf:resource="https://example.org/synthetic-wine#Moderate"/>
+    <wine:locatedIn rdf:resource="https://example.org/synthetic-wine#DemoRegion1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#DemoWine07">
+    <rdf:type rdf:resource="https://example.org/synthetic-wine#WhiteWine"/>
+    <wine:hasSugar rdf:resource="https://example.org/synthetic-wine#OffDry"/>
+    <wine:hasBody rdf:resource="https://example.org/synthetic-wine#Medium"/>
+    <wine:hasFlavor rdf:resource="https://example.org/synthetic-wine#Moderate"/>
+    <wine:locatedIn rdf:resource="https://example.org/synthetic-wine#DemoRegion3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#DemoWine01">
+    <rdf:type rdf:resource="https://example.org/synthetic-wine#RedWine"/>
+    <wine:hasSugar rdf:resource="https://example.org/synthetic-wine#Dry"/>
+    <wine:hasBody rdf:resource="https://example.org/synthetic-wine#Full"/>
+    <wine:hasFlavor rdf:resource="https://example.org/synthetic-wine#Strong"/>
+    <wine:locatedIn rdf:resource="https://example.org/synthetic-wine#DemoRegion1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N637abe9b9bce4a14b178f008b4041389">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/synthetic-wine#hasColor"/>
+    <owl:hasValue rdf:resource="https://example.org/synthetic-wine#White"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#Light">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#DemoWine10">
+    <rdf:type rdf:resource="https://example.org/synthetic-wine#WhiteWine"/>
+    <wine:hasSugar rdf:resource="https://example.org/synthetic-wine#Sweet"/>
+    <wine:hasBody rdf:resource="https://example.org/synthetic-wine#Full"/>
+    <wine:hasFlavor rdf:resource="https://example.org/synthetic-wine#Strong"/>
+    <wine:locatedIn rdf:resource="https://example.org/synthetic-wine#DemoRegion2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#DemoWine06">
+    <rdf:type rdf:resource="https://example.org/synthetic-wine#WhiteWine"/>
+    <wine:hasSugar rdf:resource="https://example.org/synthetic-wine#Dry"/>
+    <wine:hasBody rdf:resource="https://example.org/synthetic-wine#Light"/>
+    <wine:hasFlavor rdf:resource="https://example.org/synthetic-wine#Delicate"/>
+    <wine:locatedIn rdf:resource="https://example.org/synthetic-wine#DemoRegion2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#hasFlavor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#DemoWine08">
+    <rdf:type rdf:resource="https://example.org/synthetic-wine#WhiteWine"/>
+    <wine:hasSugar rdf:resource="https://example.org/synthetic-wine#Sweet"/>
+    <wine:hasBody rdf:resource="https://example.org/synthetic-wine#Light"/>
+    <wine:hasFlavor rdf:resource="https://example.org/synthetic-wine#Delicate"/>
+    <wine:locatedIn rdf:resource="https://example.org/synthetic-wine#DemoRegion4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#DemoWine16">
+    <rdf:type rdf:resource="https://example.org/synthetic-wine#WhiteWine"/>
+    <wine:hasSugar rdf:resource="https://example.org/synthetic-wine#Dry"/>
+    <wine:hasBody rdf:resource="https://example.org/synthetic-wine#Medium"/>
+    <wine:hasFlavor rdf:resource="https://example.org/synthetic-wine#Delicate"/>
+    <wine:locatedIn rdf:resource="https://example.org/synthetic-wine#DemoRegion4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#RoseWine">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/synthetic-wine#Wine"/>
+    <rdfs:subClassOf rdf:nodeID="Nf4837eca4c21492fbfb19ddf8a6e2873"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#Strong">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#DemoWine13">
+    <rdf:type rdf:resource="https://example.org/synthetic-wine#RoseWine"/>
+    <wine:hasSugar rdf:resource="https://example.org/synthetic-wine#Sweet"/>
+    <wine:hasBody rdf:resource="https://example.org/synthetic-wine#Light"/>
+    <wine:hasFlavor rdf:resource="https://example.org/synthetic-wine#Moderate"/>
+    <wine:locatedIn rdf:resource="https://example.org/synthetic-wine#DemoRegion1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#DemoWine11">
+    <rdf:type rdf:resource="https://example.org/synthetic-wine#RoseWine"/>
+    <wine:hasSugar rdf:resource="https://example.org/synthetic-wine#Dry"/>
+    <wine:hasBody rdf:resource="https://example.org/synthetic-wine#Light"/>
+    <wine:hasFlavor rdf:resource="https://example.org/synthetic-wine#Delicate"/>
+    <wine:locatedIn rdf:resource="https://example.org/synthetic-wine#DemoRegion3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#DemoWine05">
+    <rdf:type rdf:resource="https://example.org/synthetic-wine#RedWine"/>
+    <wine:hasSugar rdf:resource="https://example.org/synthetic-wine#Dry"/>
+    <wine:hasBody rdf:resource="https://example.org/synthetic-wine#Light"/>
+    <wine:hasFlavor rdf:resource="https://example.org/synthetic-wine#Delicate"/>
+    <wine:locatedIn rdf:resource="https://example.org/synthetic-wine#DemoRegion1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#hasBody">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#DemoWine04">
+    <rdf:type rdf:resource="https://example.org/synthetic-wine#RedWine"/>
+    <wine:hasSugar rdf:resource="https://example.org/synthetic-wine#Sweet"/>
+    <wine:hasBody rdf:resource="https://example.org/synthetic-wine#Full"/>
+    <wine:hasFlavor rdf:resource="https://example.org/synthetic-wine#Strong"/>
+    <wine:locatedIn rdf:resource="https://example.org/synthetic-wine#DemoRegion4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf4837eca4c21492fbfb19ddf8a6e2873">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/synthetic-wine#hasColor"/>
+    <owl:hasValue rdf:resource="https://example.org/synthetic-wine#Rose"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#DemoWine12">
+    <rdf:type rdf:resource="https://example.org/synthetic-wine#RoseWine"/>
+    <wine:hasSugar rdf:resource="https://example.org/synthetic-wine#OffDry"/>
+    <wine:hasBody rdf:resource="https://example.org/synthetic-wine#Medium"/>
+    <wine:hasFlavor rdf:resource="https://example.org/synthetic-wine#Moderate"/>
+    <wine:locatedIn rdf:resource="https://example.org/synthetic-wine#DemoRegion4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#RedWine">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/synthetic-wine#Wine"/>
+    <rdfs:subClassOf rdf:nodeID="Na575000842544d5da657667e27d68187"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#Rose">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#Full">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#OffDry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#WhiteWine">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/synthetic-wine#Wine"/>
+    <rdfs:subClassOf rdf:nodeID="N637abe9b9bce4a14b178f008b4041389"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#Sweet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#Dry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#Red">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na575000842544d5da657667e27d68187">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/synthetic-wine#hasColor"/>
+    <owl:hasValue rdf:resource="https://example.org/synthetic-wine#Red"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#hasColor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#Moderate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#Wine">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#Medium">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#White">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/synthetic-wine#hasSugar">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+</rdf:RDF>
